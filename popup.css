@@ -1,0 +1,186 @@
+/* ============================================================
+   Smart Explain — Popup Styles (Compact Redesign)
+   ============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #f8f9fb;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+.logo { display: flex; align-items: center; gap: 6px; }
+.logo h1 { font-size: 14px; font-weight: 600; }
+.version {
+  font-size: 10px; opacity: 0.65;
+  background: rgba(255,255,255,0.15); padding: 2px 7px; border-radius: 8px;
+}
+
+/* ===== Status Bar ===== */
+.status-bar {
+  text-align: center; padding: 6px 12px; font-size: 12px; font-weight: 500;
+}
+.status-ok      { background: #e8f5e9; color: #2e7d32; }
+.status-warning { background: #fff3e0; color: #e65100; }
+.status-disabled{ background: #f5f5f5; color: #999; }
+
+/* ===== Section ===== */
+.section { padding: 12px 16px; }
+.section + .section { border-top: 1px solid #e8e8f0; }
+
+/* ===== API Key Section (Prominent) ===== */
+.section-key { padding-bottom: 10px; }
+.key-label {
+  display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 8px;
+}
+.key-input-row { display: flex; gap: 8px; align-items: center; }
+.input-wrapper-key { flex: 1; }
+
+/* ===== Inputs ===== */
+.input-wrapper {
+  position: relative; display: flex; align-items: center;
+}
+.input-wrapper input {
+  flex: 1; padding-right: 36px;
+}
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group select,
+.input-wrapper input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #d0d0d8;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #333;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.form-group input:focus,
+.input-wrapper input:focus,
+.form-group select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+.select { cursor: pointer; }
+
+.toggle-password {
+  position: absolute; right: 4px;
+  width: 32px; height: 32px;
+  border: none; background: transparent; color: #999;
+  cursor: pointer; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.toggle-password:hover { color: #555; background: #f0f0f2; }
+
+.hint { font-size: 11px; color: #999; margin-top: 3px; line-height: 1.4; }
+.hint a { color: #667eea; text-decoration: none; }
+.hint a:hover { text-decoration: underline; }
+
+/* ===== Actions Row ===== */
+.section-actions {
+  display: flex; align-items: center; gap: 12px;
+}
+
+/* ===== Toggle ===== */
+.toggle-row {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; white-space: nowrap;
+}
+.toggle-label { font-size: 13px; font-weight: 500; }
+.toggle-switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0; background: #ccc;
+  border-radius: 11px; transition: background 0.2s;
+}
+.toggle-slider::before {
+  content: ''; position: absolute;
+  width: 16px; height: 16px; left: 3px; bottom: 3px;
+  background: #fff; border-radius: 50%; transition: transform 0.2s;
+}
+.toggle-switch input:checked + .toggle-slider {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 9px 18px; border: none; border-radius: 10px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.15s; font-family: inherit; white-space: nowrap;
+}
+.btn-primary {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.92; box-shadow: 0 4px 12px rgba(102,126,234,0.35); }
+
+/* ===== Collapsible Advanced ===== */
+.collapse-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 0 8px;
+  border: none; background: none;
+  font-size: 13px; font-weight: 500; color: #666;
+  cursor: pointer; font-family: inherit;
+}
+.collapse-toggle:hover { color: #333; }
+.collapse-arrow { transition: transform 0.2s; flex-shrink: 0; }
+.collapse-toggle.open .collapse-arrow { transform: rotate(180deg); }
+
+.collapse-body { padding-top: 2px; }
+.collapse-body .form-group { margin-bottom: 12px; }
+.collapse-body .form-group label {
+  display: block; font-size: 12px; font-weight: 500; color: #666; margin-bottom: 4px;
+}
+
+/* ===== Select Arrow ===== */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  padding-right: 30px;
+}
+
+/* ===== Footer ===== */
+.footer-tips {
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 8px 16px;
+  font-size: 11px; color: #999;
+  border-top: 1px solid #e8e8f0; background: #fafafa;
+}
+kbd {
+  background: #eee; border: 1px solid #ccc; border-radius: 3px;
+  padding: 0 4px; font-size: 10px; font-family: inherit;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed; bottom: 16px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: 8px 20px; border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  opacity: 0; transition: all 0.3s ease;
+  z-index: 9999; pointer-events: none; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast-success { background: #e8f5e9; color: #2e7d32; box-shadow: 0 4px 12px rgba(46,125,50,0.2); }
+.toast-warning { background: #fff3e0; color: #e65100; box-shadow: 0 4px 12px rgba(230,81,0,0.2); }

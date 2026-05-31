@@ -1,0 +1,4 @@
+/* Content CSS — minimal; all UI styles are in Shadow DOM (content.js) */
+#__smart-explain-host {
+  all: initial;
+}
